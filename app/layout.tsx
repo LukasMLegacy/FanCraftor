@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Playfair_Display } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { AgeGateBfcacheReset } from "@/components/AgeGateBfcacheReset";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -48,6 +49,8 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+const GOOGLE_ADS_ID = "AW-18018378091";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -63,6 +66,18 @@ export default function RootLayout({
         <ThemeInit />
       </head>
       <body className="antialiased overflow-x-hidden min-h-full flex flex-col">
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GOOGLE_ADS_ID}');
+          `}
+        </Script>
         <AgeGateBfcacheReset />
         <SiteHeader />
         <main className="flex-1 w-full">{children}</main>
